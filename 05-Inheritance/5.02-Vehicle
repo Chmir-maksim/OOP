@@ -1,1 +1,53 @@
+class Vehicle:
+    def __init__(self, brand, speed):
+        self.brand = brand
+        self.speed = speed
 
+    def wheels(self):
+        return 0
+
+    def describe(self):
+        print(f"Марка: {self.brand}")
+        print(f"Швидкість: {self.speed} км/год")
+        print(f"Колеса: {self.wheels()}")
+
+
+class Car(Vehicle):
+    def wheels(self):
+        return 4
+
+    def describe(self):
+        print("Автомобіль:")
+        super().describe()
+
+
+class Bike(Vehicle):
+    def wheels(self):
+        return 2
+
+    def describe(self):
+        print("Мотоцикл:")
+        super().describe()
+
+
+class Truck(Vehicle):
+    def __init__(self, brand, speed, capacity):
+        super().__init__(brand, speed)
+        self.capacity = capacity
+
+    def wheels(self):
+        return 6
+
+    def describe(self):
+        print("Вантажівка:")
+        super().describe()
+        print(f"Вантажопідйомність: {self.capacity} тонн")
+
+
+car = Car("BMW", 220)
+bike = Bike("Yamaha", 180)
+truck = Truck("Volvo", 120, 15)
+
+car.describe()
+bike.describe()
+truck.describe()
