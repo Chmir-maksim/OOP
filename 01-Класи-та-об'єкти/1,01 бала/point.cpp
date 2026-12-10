@@ -1,61 +1,45 @@
-#include <iostream>
-#include <cmath>
-#include <cassert>
-using namespace std;
+import math
+import unittest
 
-// Class representing a point on a plane.
-class Point {
-private:
-    double x, y;
+class Point:
+    """Клас, що представляє точку на двовимірній площині (x, y)."""
+    
+    def __init__(self, x: float = 0.0, y: float = 0.0):
+        self.x = float(x)
+        self.y = float(y)
+        
+    def distance_to(self, other: 'Point') -> float:
+        """Обчислює відстань до іншої точки other."""
+        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+        
+    def move(self, dx: float, dy: float) -> None:
+        """Зсуває точку на задані значення dx та dy."""
+        self.x += dx
+        self.y += dy
+        
+    def is_origin(self) -> bool:
+        """Перевіряє, чи знаходиться точка на початку координат (0, 0)."""
+        return math.isclose(self.x, 0.0) and math.isclose(self.y, 0.0)
 
-public:
-    // Constructor
-    Point(double x, double y) {
-        this->x = x;
-        this->y = y;
-    }
+# Демонстрація незалежності даних
+p1 = Point(0, 0)
+p2 = Point(3, 4)
+p1.move(1, 1)  # p1 змістився, p2 залишився без змін
+print(f"Незалежність Point: p1({p1.x}, {p1.y}), p2({p2.x}, {p2.y})")
 
-    // Calculates distance to another point.
-    double distance_to(Point other) {
-        return sqrt(pow(x - other.x, 2) + pow(y - other.y, 2));
-    }
-
-    // Moves the point.
-    void move(double dx, double dy) {
-        x += dx;
-        y += dy;
-    }
-
-    // Checks whether the point is the origin.
-    bool is_origin() {
-        return x == 0 && y == 0;
-    }
-
-    double get_x() { return x; }
-    double get_y() { return y; }
-};
-
-int main() {
-    // Demonstration
-    Point p1(0, 0);
-    Point p2(3, 4);
-    Point p3(1, 2);
-
-    p3.move(2, 3);
-
-    cout << "Distance: " << p1.distance_to(p2) << endl;
-    cout << "P1 is origin: " << p1.is_origin() << endl;
-    cout << "P3: (" << p3.get_x() << ", " << p3.get_y() << ")" << endl;
-
-    // Tests
-    assert(p1.is_origin());                       // Test 1
-    assert(p1.distance_to(p2) == 5);              // Test 2
-    assert(p3.get_x() == 3 && p3.get_y() == 5);  // Test 3
-
-    p2.move(-3, -4);
-    assert(p2.is_origin());                       // Test 4
-
-    cout << "All tests passed!" << endl;
-
-    return 0;
-}
+# Тести
+class TestPoint(unittest.TestCase):
+    def test_normal_case(self):
+        p1 = Point(0, 0)
+        p2 = Point(3, 4)
+        self.assertEqual(p1.distance_to(p2), 5.0)
+        
+    def test_boundary_case(self):
+        p = Point(0, 0)
+        self.assertTrue(p.is_origin())
+        p.move(0.0000001, 0)
+        self.assertFalse(p.is_origin())
+        
+    def test_invalid_data(self):
+        with self.assertRaises(ValueError):
+            Point("abc", 0)
