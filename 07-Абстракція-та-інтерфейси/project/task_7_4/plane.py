@@ -1,0 +1,16 @@
+"""Літак."""
+
+from project.task_7_4.vehicle import Vehicle
+
+
+class Plane(Vehicle):
+    """Пасажирський літак."""
+
+    def __init__(self, max_speed: float = 900) -> None:
+        """Створити літак із додатною швидкістю."""
+        self._max_speed = self._speed(max_speed)
+
+    @property
+    def max_speed(self) -> float:
+        """Максимальна швидкість літака."""
+        return self._max_speed
